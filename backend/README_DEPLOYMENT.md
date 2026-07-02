@@ -3,6 +3,7 @@
 ## Lépések
 
 ### 1. GitHub Push
+
 ```bash
 cd backend
 git add -A
@@ -22,6 +23,7 @@ git push
 ### 3. PostgreSQL Database hozzáadása
 
 Railway-ben az app után:
+
 1. Kattints a "+" gombra
 2. Válaszd: "PostgreSQL"
 3. A PostgreSQL automatikusan csatlakozik az alkalmazáshoz
@@ -30,6 +32,7 @@ Railway-ben az app után:
 ### 4. Build Command beállítása
 
 Railway-ben az app settings-ben:
+
 - **Start Command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
 - **Root Directory:** `backend`
 
@@ -41,19 +44,23 @@ Railway-ben az app settings-ben:
 ## Hibaelhárítás
 
 ### Database migration (ha már volt SQLite adat)
+
 Ha van már adat az SQLite-ban és azt szeretnéd átvinni:
+
 ```bash
 # Helyi SQLite dump export (ha szükséges)
 # Ezt pedig manuálisan kell PostgreSQL-be importálni
 ```
 
 ### Connection issues
+
 - Ellenőrizd, hogy az adatbázis URL helyes-e: Railway → PostgreSQL → Variables
 - Nézd meg a logokat: Railway → Logs
 
 ## Environment Variables
 
 Railway automatikusan beállítja:
+
 - `DATABASE_URL` - PostgreSQL connection string
 - `PORT` - Az alkalmazás port-ja
 

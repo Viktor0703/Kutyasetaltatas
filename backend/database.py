@@ -3,24 +3,28 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 import os
 
 # DATABASE_URL environment variable-ból, vagy default SQLite
-# Railway-en: postgres://user:password@host:port/database
+# Railway-en: postgresql://user:password@host:port/database (psycopg3 driver)
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "sqlite:///./dog_walking.db"
 )
 
-# Ha PostgreSQL-t használunk, az URL formátumot módosítani kell
-# Railway PostgreSQL: postgresql://user:password@host:port/database
-if DATABASE_URL.startswith("postgres://"):
-    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
-
-engine = create_engine(
-    DATABASE_URL,
-    connect_args={"check_same_thread": False}
-    if "sqlite" in DATABASE_URL
-    else {},
-    pool_pre_ping=True,  # PostgreSQL connection health check
-)
+# SQLite vagy PostgreSQL engine
+if "postgresql" in DATABASE_URL:
+    # PostgreSQL-hez psycopg3 driver
+    engine = create_engine(
+        DATABASE_URL,
+        echo=False,
+        pool_pre_ping=True,  # Connection health check
+        pool_size=10,
+        max_overflow=20,
+    )
+else:
+    # SQLite (helyi fejlesztéshez)
+    engine = create_engine(
+        DATABASE_URL,
+        connect_args={"check_same_thread": False},
+    )
 
 SessionLocal = sessionmaker(
     autocommit=False,

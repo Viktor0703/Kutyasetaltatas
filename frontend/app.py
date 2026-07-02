@@ -1,8 +1,10 @@
 import streamlit as st
 import requests
 import time
+import os
 
-API_URL = "http://localhost:8000"
+# API URL - environment variable-ból vagy default localhost
+API_URL = os.getenv("API_URL", "http://localhost:8000")
 
 st.set_page_config(page_title="Dog Walking App", page_icon="🐕", layout="wide")
 

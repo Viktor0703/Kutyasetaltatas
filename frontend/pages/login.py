@@ -11,7 +11,7 @@ st.title("🔑 Bejelentkezés")
 if st.session_state.get("volunteer_id"):
     st.success(f"Már bejelentkezve: {st.session_state.volunteer_name}")
     time.sleep(2)
-    st.switch_page("app.py")
+    st.rerun()
 
 tab1, tab2 = st.tabs(["Bejelentkezés", "Regisztráció"])
 

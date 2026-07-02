@@ -1,6 +1,7 @@
 import streamlit as st
 import requests
 import pandas as pd
+from datetime import datetime, date
 
 API_URL = "http://localhost:8000"
 
@@ -10,7 +11,8 @@ if not st.session_state.get("volunteer_id"):
     st.error("Kérjük jelentkezz be!")
     st.stop()
 
-st.title("📊 Irányítópult")
+st.title("📊 Irányítópult - Mai Adatok")
+st.caption(f"Megjelenített nap: {date.today().strftime('%Y. %B %d.')}")
 
 try:
     response = requests.get(f"{API_URL}/dogs/")
@@ -22,16 +24,22 @@ try:
         if dogs:
             data = []
             for dog in dogs:
+                # Kor kiszámítása
+                birth_date_str = dog["birth_date"]
+                if "T" in birth_date_str:
+                    birth_date_str = birth_date_str.split("T")[0]
+                birth_date = datetime.fromisoformat(birth_date_str).date()
+                today = date.today()
+                age_years = round((today - birth_date).days / 365.25)
+                
                 data.append(
                     {
                         "Kutya neve": dog["name"],
                         "Fajta": dog["breed"],
+                        "Kor (év)": age_years,
                         "Kennel szám": dog["kennel_number"],
                         "Séták száma": dog["walks_count"],
                         "Összes idő (perc)": dog["total_duration_minutes"],
-                        "Összes idő (óra)": round(
-                            dog["total_duration_minutes"] / 60, 2
-                        ),
                         "Fontos infók": dog["important_info"] or "-",
                     }
                 )

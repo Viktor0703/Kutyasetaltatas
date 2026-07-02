@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from database import get_db
 from models import Dog, Walk
 from schemas import DogCreate, DogResponse
+from datetime import datetime, date
 
 router = APIRouter(prefix="/dogs", tags=["dogs"])
 
@@ -65,7 +66,13 @@ def delete_dog(dog_id: int, db: Session = Depends(get_db)):
 
 
 def format_dog_response(dog: Dog, db: Session) -> DogResponse:
-    walks = db.query(Walk).filter(Walk.dog_id == dog.id).all()
+    today = date.today()
+    # Only count today's walks
+    walks = db.query(Walk).filter(
+        Walk.dog_id == dog.id,
+        Walk.start_time >= datetime.combine(today, datetime.min.time()),
+        Walk.start_time < datetime.combine(today, datetime.max.time())
+    ).all()
     walks_count = len(walks)
     total_duration = sum(w.duration_minutes for w in walks if w.duration_minutes)
 

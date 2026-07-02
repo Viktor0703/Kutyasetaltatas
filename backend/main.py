@@ -27,5 +27,5 @@ def root():
 
 
 # cd backend
-# pip install -r requirements.txt
+# uv add -r requirements.txt
 # python -m uvicorn main:app --reload

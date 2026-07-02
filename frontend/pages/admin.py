@@ -1,6 +1,6 @@
 import streamlit as st
 import requests
-from datetime import datetime
+from datetime import datetime, date
 
 API_URL = "http://localhost:8000"
 
@@ -32,7 +32,10 @@ with tab1:
         dog_kennel = st.text_input("Kennel szám:")
 
     with col2:
-        dog_birth_date = st.date_input("Születési ideje:")
+        dog_birth_date = st.date_input(
+            "Születési ideje:",
+            min_value=date(2010, 1, 1)
+        )
         dog_important = st.text_area("Fontos információk (opcionális):")
 
     if st.button("Kutya Hozzáadása", use_container_width=True, type="primary"):
@@ -109,7 +112,9 @@ with tab2:
                                     birth_date_str
                                 ).date()
                                 edit_dog_birth_date = st.date_input(
-                                    "Születési ideje:", value=(birth_date_obj)
+                                    "Születési ideje:",
+                                    value=(birth_date_obj),
+                                    min_value=date(2010, 1, 1)
                                 )
                                 edit_dog_important = st.text_area(
                                     "Fontos információk:",
